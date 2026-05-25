@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.EditMenuController">
+
+    <VBox spacing="20" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+
+        <!-- Restaurant Name Header -->
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #5e1a1a; -fx-background-radius: 10; -fx-padding: 15;">
+            <Label text="✏️" style="-fx-font-size: 24px;" textFill="white" />
+            <Label fx:id="restaurantNameLabel" text="Loading..." style="-fx-font-size: 18px; -fx-font-weight: bold;" textFill="white" />
+        </HBox>
+
+        <Label text="Edit Menu Items" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5e1a1a;" />
+
+        <!-- Menu Table -->
+        <TableView fx:id="menuTable" prefHeight="300" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50" />
+                <TableColumn fx:id="nameColumn" text="Dish Name" prefWidth="150" />
+<!--                <TableColumn fx:id="categoryColumn" text="Category" prefWidth="100" />-->
+                <TableColumn fx:id="priceColumn" text="Price" prefWidth="80" />
+<!--                <TableColumn fx:id="regionalColumn" text="Regional" prefWidth="100" />-->
+                <TableColumn fx:id="typeColumn" text="Type" prefWidth="80" />
+                <TableColumn fx:id="actionColumn" text="Actions" prefWidth="150" />
+            </columns>
+        </TableView>
+
+        <!-- Edit Form -->
+        <TitledPane text="Edit Selected Item" expanded="true">
+            <VBox spacing="15" style="-fx-padding: 15;">
+
+                <GridPane hgap="20" vgap="10">
+
+                    <!-- Dish Name -->
+                    <Label text="Dish Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="dishNameField" promptText="Enter dish name" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="300" />
+
+                    <!-- Category -->
+<!--                    <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />-->
+<!--                    <TextField fx:id="categoryField" promptText="Enter category" GridPane.columnIndex="1" GridPane.rowIndex="1" />-->
+
+                    <!-- Price -->
+                    <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="priceField" promptText="Enter price" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+<!--                    &lt;!&ndash; Regional &ndash;&gt;-->
+<!--                    <Label text="Regional:" GridPane.columnIndex="0" GridPane.rowIndex="3" />-->
+<!--                    <ComboBox fx:id="regionalCombo" promptText="Select regional" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300" />-->
+
+                    <!-- Dish Type -->
+                    <Label text="Dish Type:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <ComboBox fx:id="typeCombo" promptText="Select type" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300" />
+
+                    <!-- Image -->
+                    <Label text="Image:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                        <TextField fx:id="imagePathField" promptText="Choose image" editable="false" prefWidth="200" />
+                        <Button text="Browse" onAction="#browseImage" style="-fx-background-color: #5e1a1a; -fx-text-fill: white;" />
+                    </HBox>
+
+                </GridPane>
+
+                <!-- Buttons -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="Update Menu" onAction="#updateMenu" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="150" />
+                    <Button text="Clear Form" onAction="#clearForm" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="150" />
+                    <Button text="Refresh" onAction="#refreshTable" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="150" />
+                </HBox>
+
+            </VBox>
+        </TitledPane>
+
+    </VBox>
+
+</AnchorPane>

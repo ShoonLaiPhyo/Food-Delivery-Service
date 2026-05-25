@@ -1,0 +1,68 @@
+<!--<!DOCTYPE html>-->
+<!--<html>-->
+<!--<head>-->
+<!--  <meta charset="UTF-8"/>-->
+<!--  <title>Map</title>-->
+
+<!--  <link rel="stylesheet"-->
+<!--        href="https://unpkg.com/leaflet/dist/leaflet.css"/>-->
+
+<!--  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>-->
+
+<!--  <style>-->
+<!--    #map {-->
+<!--        height: 100vh;-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div id="map"></div>-->
+
+<!--<script>-->
+
+<!--  var map = L.map('map').setView([16.8, 96.1], 12);-->
+
+<!--  L.tileLayer(-->
+<!--      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'-->
+<!--  ).addTo(map);-->
+
+<!--  var marker;-->
+
+<!--  map.on('click', function(e) {-->
+
+<!--      var lat = e.latlng.lat;-->
+<!--      var lng = e.latlng.lng;-->
+
+<!--      if(marker){-->
+<!--          map.removeLayer(marker);-->
+<!--      }-->
+
+<!--      marker = L.marker([lat, lng]).addTo(map);-->
+
+<!--      // ✅ Reverse Geocoding (Address ယူမယ်)-->
+<!--      fetch(-->
+<!--          "https://nominatim.openstreetmap.org/reverse?format=json" +-->
+<!--          "&lat=" + lat +-->
+<!--          "&lon=" + lng-->
+<!--      )-->
+<!--      .then(res => res.json())-->
+<!--      .then(data => {-->
+
+<!--          var address = data.display_name;-->
+
+<!--          // ✅ JavaFX ကို Data ပို့မယ်-->
+<!--          window.javaConnector.sendLocation(-->
+<!--              lat.toString(),-->
+<!--              lng.toString(),-->
+<!--              address-->
+<!--          );-->
+
+<!--      });-->
+
+<!--  });-->
+
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->

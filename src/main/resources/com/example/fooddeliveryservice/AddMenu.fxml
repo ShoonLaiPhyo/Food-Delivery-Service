@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.AddMenuController">
+
+   <VBox alignment="TOP_CENTER" spacing="20" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+
+      <!-- Header with Restaurant Name -->
+      <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #5e1a1a; -fx-background-radius: 10; -fx-padding: 15;">
+         <Label text="🍽️" style="-fx-font-size: 24px;" textFill="white" />
+         <Label fx:id="restaurantNameLabel" text="Loading..." style="-fx-font-size: 18px; -fx-font-weight: bold;" textFill="white" />
+      </HBox>
+
+      <Label text="Add New Menu Item" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5e1a1a;" />
+
+      <!-- Form -->
+      <GridPane hgap="20" vgap="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);">
+
+         <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="100" />
+            <ColumnConstraints minWidth="300" />
+         </columnConstraints>
+
+         <!-- Dish Name -->
+         <Label text="Dish Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+         <TextField fx:id="dishNameField" promptText="Enter dish name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+         <!-- Category -->
+<!--         <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />-->
+<!--         <TextField fx:id="categoryField" promptText="Enter category" GridPane.columnIndex="1" GridPane.rowIndex="1" />-->
+
+         <!-- Price -->
+         <Label text="Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+         <TextField fx:id="priceField" promptText="Enter price" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+         <!-- Regional -->
+<!--         <Label text="Regional:" GridPane.columnIndex="0" GridPane.rowIndex="3" />-->
+<!--         <TextField fx:id="regionalField" promptText="Enter regional" GridPane.columnIndex="1" GridPane.rowIndex="3" />-->
+
+         <!-- Dish Type -->
+         <Label text="Dish Type:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+         <HBox spacing="20" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <RadioButton fx:id="vegRadio" text="Veg" selected="true">
+               <toggleGroup>
+                  <ToggleGroup fx:id="dishTypeGroup" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="nonVegRadio" text="Non-Veg">
+               <toggleGroup>
+                  <fx:reference source="dishTypeGroup" />
+               </toggleGroup>
+            </RadioButton>
+         </HBox>
+
+         <!-- Image -->
+         <Label text="Image:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+         <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <Label fx:id="imageNameLabel" text="No file selected" prefWidth="200" style="-fx-text-fill: #7f8c8d;" />
+            <Button fx:id="browseButton" text="Browse" onMouseClicked="#choosefile" style="-fx-background-color: #5e1a1a; -fx-text-fill: white; -fx-cursor: hand;" />
+         </HBox>
+
+         <!-- Submit Button -->
+         <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <Button text="Add Menu" onMouseClicked="#submit" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;" prefWidth="150" />
+            <Button text="Clear" onMouseClicked="#clearForm" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;" prefWidth="100" />
+         </HBox>
+
+         <!-- Result Label -->
+         <Label fx:id="resultLabel" GridPane.columnIndex="1" GridPane.rowIndex="7" style="-fx-text-fill: #5e1a1a;" />
+
+      </GridPane>
+   </VBox>
+
+</AnchorPane>

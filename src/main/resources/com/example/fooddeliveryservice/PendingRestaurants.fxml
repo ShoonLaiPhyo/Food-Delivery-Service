@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import javafx.scene.Cursor?>
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.fooddeliveryservice.PendingRestaurantsController">
+
+    <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="🍽️ Restaurant Approval Requests" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 Refresh" onAction="#refreshRequests" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 8 15;">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Button>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Stats Summary -->
+        <HBox spacing="20">
+            <VBox style="-fx-background-color: #fef3c7; -fx-padding: 12 20; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text="⏳ Pending" style="-fx-font-size: 12px; -fx-text-fill: #92400e;"/>
+                <Label fx:id="pendingCount" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #92400e;"/>
+            </VBox>
+            <VBox style="-fx-background-color: #d1fae5; -fx-padding: 12 20; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text="✅ Approved" style="-fx-font-size: 12px; -fx-text-fill: #065f46;"/>
+                <Label fx:id="approvedCount" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #065f46;"/>
+            </VBox>
+            <VBox style="-fx-background-color: #fee2e2; -fx-padding: 12 20; -fx-border-radius: 8; -fx-background-radius: 8;">
+                <Label text="❌ Rejected" style="-fx-font-size: 12px; -fx-text-fill: #991b1b;"/>
+                <Label fx:id="rejectedCount" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #991b1b;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Tab Pane for different statuses -->
+        <TabPane fx:id="tabPane">
+            <Tab text="⏳ Pending Requests" closable="false">
+                <ListView fx:id="pendingListView" VBox.vgrow="ALWAYS">
+                    <cellFactory>
+
+                    </cellFactory>
+                </ListView>
+            </Tab>
+            <Tab text="✅ Approved" closable="false">
+                <ListView fx:id="approvedListView" VBox.vgrow="ALWAYS"/>
+            </Tab>
+            <Tab text="❌ Rejected" closable="false">
+                <ListView fx:id="rejectedListView" VBox.vgrow="ALWAYS"/>
+            </Tab>
+        </TabPane>
+
+        <!-- Action Buttons for selected pending request -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="✅ Approve Selected" onAction="#approveSelected"
+                    style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 25;">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Button>
+            <Button text="❌ Reject Selected" onAction="#rejectSelected"
+                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 25;">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Button>
+            <Button text="🗑️ Delete" onAction="#deleteSelected"
+                    style="-fx-background-color: #6b7280; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 25;">
+                <cursor>
+                    <Cursor fx:constant="HAND"/>
+                </cursor>
+            </Button>
+        </HBox>
+
+        <!-- Status Label -->
+        <Label fx:id="statusLabel" style="-fx-text-fill: #3b82f6; -fx-font-size: 12px;" text="Select a pending request to approve or reject"/>
+
+    </VBox>
+</AnchorPane>

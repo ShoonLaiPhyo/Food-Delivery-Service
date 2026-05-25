@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="520.0" prefWidth="420.0" style="-fx-background-color: linear-gradient(to bottom, #2c3e50, #34495e);" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.EditProfileController">
+
+    <VBox alignment="TOP_CENTER" spacing="15" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="15" AnchorPane.rightAnchor="15" AnchorPane.topAnchor="15">
+
+        <!-- Title -->
+        <Text fill="white" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="✏️ Edit Profile" />
+
+        <!-- Profile Image -->
+        <VBox alignment="CENTER" spacing="8">
+            <StackPane>
+                <Circle fx:id="profileCircle" fill="#ecf0f1" radius="50.0" />
+                <ImageView fx:id="profileImageView" fitHeight="90" fitWidth="90" preserveRatio="true">
+                    <clip>
+                        <Circle centerX="45" centerY="45" radius="45" />
+                    </clip>
+                </ImageView>
+            </StackPane>
+
+            <Button fx:id="chooseImageButton" onAction="#handleChooseImage"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 15; -fx-cursor: hand;"
+                    text="📁 Browse" />
+        </VBox>
+
+        <!-- Form Fields -->
+        <VBox spacing="12" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 20;">
+
+            <TextField fx:id="userNameField" promptText="Full Name"
+                       style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+
+            <TextField fx:id="userEmailField" promptText="Email"
+                       style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+
+            <TextField fx:id="userPhoneField" promptText="Phone"
+                       style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+            <TextField fx:id="cityField" promptText="City"
+                       style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+            <Separator />
+
+            <PasswordField fx:id="passwordField" promptText="New Password (optional)"
+                           style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+
+            <PasswordField fx:id="confirmPasswordField" promptText="Confirm Password"
+                           style="-fx-background-color: #f5f5f5; -fx-background-radius: 8; -fx-padding: 8; -fx-border-color: #ddd; -fx-border-radius: 8;" />
+
+            <Label fx:id="statusLabel" text="" style="-fx-text-fill: #27ae60; -fx-font-size: 11px;" />
+
+            <!-- Buttons -->
+            <HBox alignment="CENTER" spacing="15">
+                <Button fx:id="saveButton" onAction="#handleSave"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 6 25; -fx-cursor: hand;"
+                        text="Save" />
+
+                <Button fx:id="cancelButton" onAction="#handleCancel"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold; -fx-padding: 6 25; -fx-cursor: hand;"
+                        text="Cancel" />
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

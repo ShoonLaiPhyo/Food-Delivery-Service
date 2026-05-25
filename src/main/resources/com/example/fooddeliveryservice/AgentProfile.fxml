@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.effect.DropShadow?>
+
+<AnchorPane prefHeight="680.0" prefWidth="420.0" style="-fx-background-color: #fdf7f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.AgentProfileController">
+
+    <VBox alignment="TOP_CENTER" spacing="20" AnchorPane.topAnchor="25.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+
+        <!-- Back Button -->
+        <HBox alignment="CENTER_LEFT" prefWidth="380.0">
+            <Button fx:id="backButton" text="← Back to Dashboard" onAction="#goBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: #5e1a1a; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+
+        <!-- Profile Photo Section -->
+        <StackPane prefHeight="100.0" prefWidth="100.0">
+            <children>
+                <ImageView fx:id="profileImageView" fitWidth="100" fitHeight="100" preserveRatio="false">
+                    <clip>
+                        <Circle fx:id="clipCircle" radius="50" centerX="50" centerY="50"/>
+                    </clip>
+                </ImageView>
+                <Circle radius="45.0" fill="transparent" stroke="#5e1a1a" strokeWidth="2.0"/>
+            </children>
+            <effect>
+                <DropShadow radius="8.0" color="#5e1a1a30" />
+            </effect>
+        </StackPane>
+
+        <!-- Agent Name -->
+        <Label fx:id="agentNameLabel" text="-" textFill="#5e1a1a" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+        <!-- Agent Status -->
+        <HBox spacing="8" alignment="CENTER" style="-fx-background-color: #ffebee; -fx-background-radius: 25; -fx-padding: 6 15;">
+            <Circle radius="5" fx:id="statusCircle" fill="RED" />
+            <Label fx:id="agentStatusLabel" text="Not Available" textFill="#c62828" style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+        </HBox>
+
+        <!-- Edit Profile နဲ့ Upload Profile Photo ဘေးချယှဉ် -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="editButton" text="✏️ Edit Profile" prefHeight="38.0" prefWidth="170.0"
+                    style="-fx-background-color: #e67e22; -fx-background-radius: 20; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+
+            <Button fx:id="uploadPhotoButton" text="📸 Upload Photo" prefHeight="38.0" prefWidth="170.0"
+                    style="-fx-background-color: #fae9e6; -fx-background-radius: 20; -fx-text-fill: #5e1a1a; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+
+        <!-- Profile Information Card -->
+        <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.15), 15, 0, 0, 5);" prefWidth="380.0">
+
+<!--            <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-background-color: #fae9e6; -fx-background-radius: 20 20 0 0; -fx-padding: 12 15;">-->
+<!--                <StackPane style="-fx-background-color: #5e1a1a; -fx-background-radius: 10; -fx-padding: 5;">-->
+<!--                    <Text text="📋" fill="white" style="-fx-font-size: 14px;" />-->
+<!--                </StackPane>-->
+<!--                <Label text="Profile Information" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #5e1a1a;" />-->
+<!--            </HBox>-->
+
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 8; -fx-padding: 6;">
+                        <Text text="🆔" style="-fx-font-size: 16px;" />
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label text="Agent ID" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-weight: bold;" />
+                        <Label fx:id="agentIdLabel" text="-" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 8; -fx-padding: 6;">
+                        <Text text="📞" style="-fx-font-size: 16px;" />
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label text="Phone" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-weight: bold;" />
+                        <Label fx:id="agentPhoneLabel" text="-" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 8; -fx-padding: 6;">
+                        <Text text="✉️" style="-fx-font-size: 16px;" />
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label text="Email" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-weight: bold;" />
+                        <Label fx:id="agentEmailLabel" text="-" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 8; -fx-padding: 6;">
+                        <Text text="📍" style="-fx-font-size: 16px;" />
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label text="Address" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-weight: bold;" />
+                        <Label fx:id="agentAddressLabel" text="-" wrapText="true" style="-fx-font-size: 14px; -fx-text-fill: #2c3e50;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <Separator prefWidth="280.0" style="-fx-background-color: #f0e0dc;" />
+
+        <Button fx:id="refreshBtn" text="🔄 Refresh Profile" prefHeight="40.0" prefWidth="200.0"
+                style="-fx-background-color: #5e1a1a; -fx-background-radius: 20; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.3), 5, 0, 0, 2);"/>
+
+    </VBox>
+</AnchorPane>

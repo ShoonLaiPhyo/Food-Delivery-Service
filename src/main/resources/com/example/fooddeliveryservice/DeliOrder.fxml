@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="600.0" style="-fx-background-color: #F8F9FA;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.DeliOrderController">
+    <HBox alignment="CENTER_LEFT" prefWidth="380.0">
+        <Button fx:id="backButton" text="← Back to Dashboard" onAction="#goBack"
+                style="-fx-background-color: transparent; -fx-text-fill: #5e1a1a; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+    <ScrollPane fx:id="scrollPane" fitToWidth="true" layoutX="0.0" layoutY="0.0" prefHeight="700.0" prefWidth="600.0" style="-fx-background: #F8F9FA; -fx-background-color: #F8F9FA; -fx-border-color: transparent;">
+
+        <VBox fx:id="mainContainer" spacing="15">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- Restaurant Info Card -->
+            <VBox fx:id="restaurantCard" spacing="8" style="-fx-background-color: #F5F5F5; -fx-background-radius: 16; -fx-border-color: #E0E0E0; -fx-border-radius: 16;" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+            </VBox>
+
+            <!-- Title -->
+            <Label text="📦 YOUR ASSIGNED ORDERS" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2C3E50;">
+                <VBox.margin>
+                    <Insets top="10" bottom="5"/>
+                </VBox.margin>
+            </Label>
+
+            <!-- Orders Grid -->
+            <GridPane fx:id="ordersGrid" hgap="15" vgap="15" VBox.vgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+            </GridPane>
+
+            <!-- Button Box -->
+            <HBox alignment="CENTER" spacing="15" VBox.vgrow="NEVER">
+                <padding>
+                    <Insets top="15" bottom="10"/>
+                </padding>
+
+                <Button fx:id="selectAllBtn" text="☑ SELECT ALL" style="-fx-background-color: #3498db; -fx-background-radius: 30; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;"/>
+                <Button fx:id="deselectAllBtn" text="☐ DESELECT ALL" style="-fx-background-color: #95a5a6; -fx-background-radius: 30; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-cursor: hand;"/>
+                <Button fx:id="confirmAssignBtn" text="✓ CONFIRM SELECTED ORDERS" style="-fx-background-color: #27ae60; -fx-background-radius: 30; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+
+</AnchorPane>

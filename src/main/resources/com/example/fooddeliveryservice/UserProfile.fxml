@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="650.0" prefWidth="450.0" style="-fx-background-color: white; -fx-background-radius: 25;" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.UserProfileController">
+
+    <children>
+        <VBox alignment="TOP_CENTER" prefHeight="180.0" prefWidth="450.0" style="-fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #BC8F8F, #8B5A5A); -fx-background-radius: 25 25 0 0;" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- ✅ Profile Image Container - Fixed -->
+                <StackPane prefHeight="100.0" prefWidth="100.0">
+                    <VBox.margin>
+                        <Insets top="15.0" />
+                    </VBox.margin>
+                    <children>
+                        <!-- ✅ ImageView with proper clip -->
+                        <ImageView fx:id="profileImageView" fitHeight="90.0" fitWidth="90.0" preserveRatio="true">
+                            <clip>
+                                <Circle centerX="45" centerY="45" radius="45" />
+                            </clip>
+                        </ImageView>
+                        <!-- ✅ Border Circle -->
+                        <Circle fx:id="profileClip" radius="45.0" fill="transparent" stroke="white" strokeWidth="3.0" />
+                    </children>
+                </StackPane>
+
+                <Text fx:id="userNameText" fill="white" text="Loading...">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Text>
+                <Text fx:id="userEmailText" fill="white" text="loading..." />
+            </children>
+        </VBox>
+
+        <VBox layoutX="25.0" layoutY="200.0" prefWidth="400.0" spacing="15.0">
+            <children>
+                <Text style="-fx-font-weight: bold; -fx-font-size: 18px;" text="Personal Information" />
+
+                <HBox spacing="10">
+                    <Text text="🆔 User ID:" />
+                    <Text fx:id="userIdText" style="-fx-font-weight: bold;" />
+                </HBox>
+                <HBox spacing="10">
+                    <Text text="👤 Full Name:" />
+                    <Text fx:id="userFullNameText" style="-fx-font-weight: bold;" />
+                </HBox>
+                <HBox spacing="10">
+                    <Text text="📧 Email:" />
+                    <Text fx:id="userEmailDetailText" />
+                </HBox>
+                <HBox spacing="10">
+                    <Text text="📞 Phone:" />
+                    <Text fx:id="userPhoneText" style="-fx-font-weight: bold;" />
+                </HBox>
+                <HBox spacing="10">
+                    <Text text="🔐 Password:" />
+                    <Text fx:id="userPasswordText" />
+                </HBox>
+                <HBox spacing="10">
+                    <Text text="📍 City:" />
+                    <Text fx:id="userCity" />
+                </HBox>
+
+                <Separator />
+
+                <VBox alignment="CENTER" spacing="10">
+                    <Button fx:id="editProfileBtn" onAction="#handleEditProfile" prefWidth="300" style="-fx-background-color: #BC8F8F; -fx-text-fill: white; -fx-background-radius: 10;" text="✏️ Edit Profile" />
+                    <Button fx:id="logoutBtn" onAction="#handleLogout" prefWidth="300" style="-fx-background-color: #f56565; -fx-text-fill: white; -fx-background-radius: 10;" text="🚪 Logout" />
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

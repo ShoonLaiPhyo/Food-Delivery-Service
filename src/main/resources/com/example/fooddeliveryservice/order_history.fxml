@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.fooddeliveryservice.OrderHistoryController"
+            prefHeight="700" prefWidth="950"
+            style="-fx-background-color: #f4f7fb;">
+
+    <top>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);">
+            <padding>
+                <Insets top="20" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="📋 Order History" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="5">
+                    <Label fx:id="agentNameLabel" text="Agent Name" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    <Label fx:id="agentStatsLabel" text="Total Orders: 0 | Total Earnings: 0 Ks" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Search Bar -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="🔍 Search by restaurant, item or customer address..."
+                           HBox.hgrow="ALWAYS" prefHeight="35"
+                           style="-fx-background-radius: 18; -fx-background-color: #f0f3f8; -fx-padding: 0 15;"/>
+                <Button fx:id="refreshBtn" text="🔄 Refresh" prefWidth="100" prefHeight="35"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 18; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" style="-fx-background-color: transparent;">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <!-- Summary Cards -->
+            <HBox spacing="20" alignment="CENTER">
+                <!-- Total Orders Card -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                    <Label text="📦 Total Orders" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                    <Label fx:id="totalOrdersCardLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                </VBox>
+
+                <!-- Total Earnings Card -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                    <Label text="💰 Total Earnings" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                    <Label fx:id="totalEarningsLabel" text="0 Ks" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Title -->
+            <Label text="📜 Delivered Orders" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 10 0 0 0;"/>
+
+            <!-- ListView for Cards -->
+            <ListView fx:id="historyListView"
+                      style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;"
+                      VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10" style="-fx-background-color: white; -fx-padding: 15 25;">
+            <Button fx:id="closeBtn" text="❌ Close" prefWidth="100" prefHeight="35"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 18; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

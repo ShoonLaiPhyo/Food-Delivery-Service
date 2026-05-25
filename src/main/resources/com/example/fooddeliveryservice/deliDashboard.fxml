@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.image.ImageView?>
+
+<?import javafx.scene.control.Button?>
+<AnchorPane style="-fx-background-color: #fdf7f5;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.deliDashController">
+
+    <!-- Left Sidebar -->
+    <AnchorPane prefWidth="260.0" style="-fx-background-color: linear-gradient(to bottom, #5e1a1a, #3f1212); -fx-background-radius: 0 30 30 0; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.3), 20, 0, 0, 10);" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <VBox spacing="25" alignment="TOP_CENTER" layoutX="30.0" layoutY="40.0" prefWidth="200.0">
+            <VBox alignment="CENTER" spacing="12">
+                <StackPane>
+                    <Circle radius="50" style="-fx-fill: linear-gradient(to bottom right, #5e1a1a, #b85c5c); -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.4), 20, 0, 0, 5);" />
+                    <Circle radius="46" style="-fx-fill: linear-gradient(to bottom right, #5e1a1a, #8f3a3a);" />
+                    <ImageView fx:id="profileImageView" fitWidth="92" fitHeight="92" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 2);" />
+                </StackPane>
+                <Text fx:id="userNameText" text="Loading..." fill="white" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+                <Text fx:id="userRoleText" text="Delivery Partner" fill="#e6b3b3" style="-fx-font-size: 13px;" />
+            </VBox>
+
+            <Rectangle width="180" height="3" style="-fx-fill: linear-gradient(to right, #5e1a1a, #b85c5c, #e6b3b3); -fx-arc-width: 2; -fx-arc-height: 2;" />
+
+            <VBox spacing="10" alignment="CENTER_LEFT" prefWidth="200.0">
+                <StackPane onMouseClicked="#deliwork" style="-fx-cursor: hand; -fx-background-color: rgba(230, 179, 179, 0.2); -fx-background-radius: 15; -fx-padding: 12 18; -fx-border-color: #b85c5c; -fx-border-width: 0 0 0 4; -fx-border-radius: 15;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="🚚" style="-fx-font-size: 20px;" />
+                        <Text text="DeliOrder" fill="white" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
+                        <Circle radius="4" fill="#10b981" translateX="60" />
+                    </HBox>
+                </StackPane>
+                <StackPane onMouseClicked="#updatemenu" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-background-radius: 15; -fx-padding: 12 18;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="👤" style="-fx-font-size: 18px;" fill="#e6b3b3" />
+                        <Text text="My Profile" fill="#e6b3b3" style="-fx-font-size: 14px; -fx-font-weight: 500;" />
+                    </HBox>
+                </StackPane>
+                <StackPane onMouseClicked="#showOrderHistory" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-background-radius: 15; -fx-padding: 12 18;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="📋" style="-fx-font-size: 18px;" fill="#e6b3b3" />
+                        <Text text="Order History" fill="#e6b3b3" style="-fx-font-size: 14px; -fx-font-weight: 500;" />
+                    </HBox>
+                </StackPane>
+                <StackPane onMouseClicked="#showComplaint" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-background-radius: 15; -fx-padding: 12 18;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="📝" style="-fx-font-size: 18px;" fill="#e67e22" />
+                        <Text text="Complaint" fill="#e67e22" style="-fx-font-size: 14px; -fx-font-weight: 500;" />
+                    </HBox>
+                </StackPane>
+                <StackPane onMouseClicked="#orderComplete" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-background-radius: 15; -fx-padding: 12 18;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="✅" style="-fx-font-size: 18px;" fill="#10b981" />
+                        <Text text="Order Complete" fill="#10b981" style="-fx-font-size: 14px; -fx-font-weight: 500;" />
+                    </HBox>
+                </StackPane>
+                <StackPane onMouseClicked="#logout" style="-fx-cursor: hand; -fx-background-color: transparent; -fx-background-radius: 15; -fx-padding: 12 18;" prefWidth="200.0">
+                    <HBox alignment="CENTER_LEFT" spacing="14">
+                        <Text text="🚪" style="-fx-font-size: 18px;" fill="#ef4444" />
+                        <Text text="Logout" fill="#ef4444" style="-fx-font-size: 14px; -fx-font-weight: 500;" />
+                    </HBox>
+                </StackPane>
+            </VBox>
+
+            <HBox fx:id="statusBox" spacing="8" alignment="CENTER" style="-fx-background-color: rgba(94,26,26,0.2); -fx-background-radius: 30; -fx-padding: 10 20; -fx-border-color: #b85c5c; -fx-border-radius: 30; -fx-border-width: 1;">
+                <Button fx:id="backButton" text="← Back to Dashboard" onAction="#goBack"
+                        style="-fx-background-color: transparent; -fx-text-fill: #faf9f7; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+
+            </HBox>
+        </VBox>
+        <Text text="v2.0.0" fill="#b85c5c" style="-fx-font-size: 11px;" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" />
+    </AnchorPane>
+
+    <!-- Main Content Area -->
+    <AnchorPane fx:id="dashboard" style="-fx-background-color: #fdf7f5;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="260.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- Top Header -->
+        <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-background-color: white; -fx-background-radius: 0 0 30 30; -fx-padding: 18 30; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.05), 10, 0, 0, 5);" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <HBox spacing="10" alignment="CENTER" style="-fx-background-color: #fae9e6; -fx-background-radius: 30; -fx-padding: 8 20;">
+                <Text text="📅" style="-fx-font-size: 16px;" />
+                <Text fx:id="dateText" text="-" style="-fx-font-size: 14px; -fx-fill: #5e1a1a; -fx-font-weight: 500;" />
+            </HBox>
+        </HBox>
+
+        <!-- Welcome Section -->
+        <VBox spacing="8" layoutX="40.0" layoutY="90.0">
+            <Text fx:id="welcomePrefixText" text="Welcome back," style="-fx-font-size: 16px; -fx-fill: #b85c5c;" />
+            <Text fx:id="welcomeNameText" text="Loading..." style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-fill: linear-gradient(to right, #5e1a1a, #b85c5c);" />
+            <Text fx:id="welcomeMessageText" text="Loading your dashboard..." style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+        </VBox>
+
+        <!-- Stats Cards - ONLY ONE SET -->
+        <HBox spacing="25" alignment="CENTER_LEFT" layoutX="40.0" layoutY="170.0">
+            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.08), 15, 0, 0, 5);" prefWidth="220.0" prefHeight="140.0">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 20; -fx-padding: 12;">
+                        <Text text="📦" style="-fx-font-size: 28px;" />
+                    </StackPane>
+                </HBox>
+                <Text text="Total Deliveries" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                <Text fx:id="availableOrdersText" text="0" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-fill: #5e1a1a;" />
+            </VBox>
+
+            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.08), 15, 0, 0, 5);" prefWidth="220.0" prefHeight="140.0">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane style="-fx-background-color: #dcfce7; -fx-background-radius: 20; -fx-padding: 12;">
+                        <Text text="✅" style="-fx-font-size: 28px;" />
+                    </StackPane>
+                </HBox>
+                <Text text="Completed Today" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                <Text fx:id="completedTodayText" text="0" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-fill: #10b981;" />
+            </VBox>
+
+            <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.08), 15, 0, 0, 5);" prefWidth="240.0" prefHeight="140.0">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane style="-fx-background-color: #fef3c7; -fx-background-radius: 20; -fx-padding: 12;">
+                        <Text text="💰" style="-fx-font-size: 28px;" />
+                    </StackPane>
+                </HBox>
+                <Text text="Total Earnings" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                <Text fx:id="totalEarningsText" text="0 Ks" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-fill: #5e1a1a;" />
+            </VBox>
+        </HBox>
+
+        <!-- Quick Guide Section - MOVED FURTHER DOWN (layoutY = 380) -->
+        <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 30; -fx-padding: 25; -fx-effect: dropshadow(gaussian, rgba(94,26,26,0.08), 15, 0, 0, 5);" prefWidth="680.0" layoutX="40.0" layoutY="360.0">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <StackPane style="-fx-background-color: #fae9e6; -fx-background-radius: 15; -fx-padding: 10;">
+                    <Text text="📋" style="-fx-font-size: 20px;" />
+                </StackPane>
+                <Text text="Quick Guide" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #5e1a1a;" />
+            </HBox>
+
+            <VBox spacing="15">
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #fdf7f5; -fx-background-radius: 15; -fx-padding: 12;">
+                    <Circle radius="4" fill="#5e1a1a" />
+                    <Text text="Click" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                    <Text text="DeliWork" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #5e1a1a;" />
+                    <Text text="to view available orders" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #fdf7f5; -fx-background-radius: 15; -fx-padding: 12;">
+                    <Circle radius="4" fill="#b85c5c" />
+                    <Text text="Click" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                    <Text text="My Profile" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #5e1a1a;" />
+                    <Text text="to update your information" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #fdf7f5; -fx-background-radius: 15; -fx-padding: 12;">
+                    <Circle radius="4" fill="#e67e22" />
+                    <Text text="📝" style="-fx-font-size: 14px;" />
+                    <Text text="Complaint" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #e67e22;" />
+                    <Text text="to view delivery reviews" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #fdf7f5; -fx-background-radius: 15; -fx-padding: 12;">
+                    <Circle radius="4" fill="#10b981" />
+                    <Text fx:id="guideStatusText" text="Your status is" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                    <Text fx:id="guideOnlineText" text="Online" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-fill: #10b981;" />
+                    <Text fx:id="guideReadyText" text="- ready to accept orders" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </AnchorPane>
+</AnchorPane>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.OrderSummaryController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20" />
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label fx:id="restaurantNameLabel" text="Orders">
+            <font>
+                <Font name="System Bold" size="20" />
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="orderCountLabel" text="0 orders">
+            <font>
+                <Font size="13" />
+            </font>
+        </Label>
+<!--        <Button fx:id="refreshBtn" onAction="#handleRefresh" style="-fx-background-color: #F0F0F0; -fx-text-fill: #2D3436; -fx-background-radius: 25; -fx-padding: 6 18; -fx-cursor: hand;" text="⟳ Refresh" />-->
+    </HBox>
+
+    <!-- Scroll Pane -->
+    <ScrollPane fx:id="scrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background: #F8F9FA; -fx-background-color: #F8F9FA; -fx-border-color: transparent;">
+        <GridPane fx:id="ordersGrid" />
+    </ScrollPane>
+
+    <!-- Buttons -->
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button fx:id="confirmBtn" onAction="#handleConfirm" style="-fx-background-color: #FF6B6B; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14; -fx-padding: 10 30; -fx-background-radius: 30; -fx-cursor: hand;" text="✓ Confirm Selected" />
+<!--        <Button fx:id="cancelBtn" onAction="#handleCancel" style="-fx-background-color: #E8E8E8; -fx-text-fill: #2D3436; -fx-font-size: 14; -fx-padding: 10 24; -fx-background-radius: 30; -fx-cursor: hand;" text="✕ Close" />-->
+        <Button text="✗ Reject Selected" onAction="#handleReject"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+    </HBox>
+</VBox>

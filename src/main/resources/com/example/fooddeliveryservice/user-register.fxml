@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="729.0" prefWidth="403.0" style="-fx-background-color: linear-gradient(to right, #5e1a1a, #b85c5c);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.UserRegisterController">
+
+   <VBox alignment="TOP_CENTER" layoutY="9.0" prefHeight="734.0" prefWidth="420.0" spacing="15" AnchorPane.bottomAnchor="15" AnchorPane.leftAnchor="15" AnchorPane.rightAnchor="15" AnchorPane.topAnchor="9.0">
+
+      <!-- Title -->
+      <Text fill="white" style="-fx-font-size: 24px; -fx-font-weight: bold;" text="📝 Create Account" />
+
+      <!-- Profile Image Section -->
+      <VBox alignment="CENTER" spacing="8">
+         <StackPane>
+            <Circle fill="#ecf0f1" radius="55.0" />
+            <Circle fill="#2c3e50" radius="53.0" />
+            <ImageView fx:id="profileImageView" fitHeight="100" fitWidth="100" preserveRatio="true" style="-fx-effect: #fdf7f5;">
+               <clip>
+                  <Circle centerX="50" centerY="50" radius="50" />
+               </clip>
+            </ImageView>
+         </StackPane>
+
+         <Button fx:id="chooseImageBtn" onAction="#handleChooseImage" style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-background-radius: 20; -fx-border-color: white; -fx-border-radius: 20; -fx-font-size: 11px; -fx-padding: 5 15; -fx-cursor: hand;" text="📷 Add Profile Photo" />
+      </VBox>
+
+      <!-- Form Card -->
+      <VBox prefHeight="408.0" prefWidth="373.0" spacing="12" style="-fx-background-color: #fdf7f5; -fx-background-radius: 15; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 5);">
+
+         <!-- Name -->
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="👤 FULL NAME *" />
+            <TextField fx:id="uname" promptText="Enter your full name" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+         </VBox>
+
+         <!-- Email -->
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="📧 EMAIL *" />
+            <TextField fx:id="uemail" promptText="Enter your email" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+         </VBox>
+
+         <!-- Phone -->
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="📞 PHONE NUMBER" />
+            <TextField fx:id="uphnumber" promptText="Enter your phone number" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+         </VBox>
+
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="City" />
+            <TextField fx:id="cityField" promptText="Enter Your City" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+         </VBox>
+
+
+         <!-- Password -->
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="🔒 PASSWORD *" />
+            <PasswordField fx:id="upassword" promptText="Create a password (min 8 characters)" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+            <Label fx:id="passwordStrengthLabel" style="-fx-font-size: 11px; -fx-padding: 2 0 0 5;" />
+         </VBox>
+
+         <!-- Confirm Password -->
+         <VBox spacing="3">
+            <Text fill="#2c3e50" style="-fx-font-size: 11px; -fx-font-weight: bold;" text="✓ CONFIRM PASSWORD *" />
+            <PasswordField fx:id="confirmPassword" promptText="Confirm your password" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 10; -fx-border-color: #e0e0e0; -fx-border-radius: 8;" />
+         </VBox>
+
+
+
+         <!-- Result Label -->
+         <Label fx:id="resultLabel" style="-fx-font-size: 12px;" />
+
+         <!-- Submit Button -->
+         <Button onMouseClicked="#onClick" style="-fx-background-color: linear-gradient(to right, #5e1a1a, #b85c5c); -fx-text-fill: white; -fx-background-radius: 25; -fx-font-weight: bold; -fx-padding: 10; -fx-cursor: hand; -fx-font-size: 14px; -fx-effect: dropshadow(gaussian, rgba(46,204,113,0.3), 5, 0, 0, 2);" text="✅ Register Now" />
+
+         <Text fill="#7f8c8d" style="-fx-font-size: 10px; -fx-text-alignment: center;" text="By registering, you agree to our Terms and Conditions" />
+
+      </VBox>
+
+   </VBox>
+
+</AnchorPane>

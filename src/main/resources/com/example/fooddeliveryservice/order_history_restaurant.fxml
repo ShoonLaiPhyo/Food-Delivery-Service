@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.fooddeliveryservice.OrderHistoryForRestaurantController"
+      spacing="10" style="-fx-background-color: #f5f5f5;">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label fx:id="restaurantNameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            <font>
+                <Font name="System Bold" size="18"/>
+            </font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="deleteOldOrdersButton" text="🗑 Delete Orders Older Than 7 Days"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+        <Button text="Refresh" onAction="#refreshOrders"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+        <Button text="Close" onAction="#closeWindow"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+    </HBox>
+
+    <!-- Filter Section -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Filter by Status:"/>
+        <ComboBox fx:id="statusFilterCombo" prefWidth="120"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalOrdersLabel" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+    </HBox>
+
+    <!-- Orders Table -->
+    <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="Order ID" prefWidth="80"/>
+            <TableColumn fx:id="itemNameColumn" text="Items" prefWidth="200"/>
+            <TableColumn fx:id="quantityColumn" text="Qty" prefWidth="60"/>
+            <TableColumn fx:id="addressColumn" text="Delivery Address" prefWidth="200"/>
+            <TableColumn fx:id="phoneColumn" text="Phone" prefWidth="120"/>
+            <TableColumn fx:id="totalColumn" text="Total (Ks)" prefWidth="120"/>
+            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+            <TableColumn fx:id="orderDateColumn" text="Order Date" prefWidth="150"/>
+            <TableColumn fx:id="rejectReasonColumn" prefWidth="150.0" text="REJECT REASON" />
+        </columns>
+    </TableView>
+
+</VBox>

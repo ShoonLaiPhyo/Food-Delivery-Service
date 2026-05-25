@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="750.0" prefWidth="900.0" style="-fx-background-color: rgba(0,0,0,0.2);" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.DeliveryPersonAddController">
+
+    <children>
+        <!-- Center Container -->
+        <AnchorPane layoutX="200.0" layoutY="30.0" prefHeight="720.0" prefWidth="500.0" style="-fx-background-color: white; -fx-background-radius: 30;" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="200.0" AnchorPane.rightAnchor="200.0" AnchorPane.topAnchor="30.0">
+
+            <effect>
+                <DropShadow color="#00000020" offsetX="0" offsetY="10" radius="20" />
+            </effect>
+
+            <children>
+                <!-- Close Button (Back to List) -->
+                <Button layoutX="440.0" layoutY="15.0" onMouseClicked="#handleCancel" prefHeight="30.0" prefWidth="30.0" style="-fx-background-color: transparent; -fx-cursor: hand; -fx-text-fill: #94a3b8; -fx-font-size: 18px;" text="✕" />
+
+                <!-- Content with Left Alignment -->
+                <VBox layoutX="40.0" layoutY="30.0" prefHeight="660.0" prefWidth="420.0" spacing="12.0">
+                    <children>
+                        <!-- Header with Dynamic Title -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Label fx:id="titleLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Add New Delivery Person" />
+                                <Text style="-fx-font-size: 13px; -fx-fill: #475569;" text="Please fill in the information below" />
+                            </children>
+                        </VBox>
+
+                        <!-- Name -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Full Name *" />
+                            </children>
+                        </VBox>
+                        <TextField fx:id="nameField" prefHeight="42.0" prefWidth="400.0" promptText="Enter full name" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                            <padding>
+                                <Insets left="12.0" right="12.0" />
+                            </padding>
+                        </TextField>
+
+                        <!-- Phone Number -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Phone Number *" />
+                            </children>
+                        </VBox>
+                        <TextField fx:id="phoneField" prefHeight="42.0" prefWidth="400.0" promptText="Enter phone number" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                            <padding>
+                                <Insets left="12.0" right="12.0" />
+                            </padding>
+                        </TextField>
+
+                        <!-- Email -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Email Address *" />
+                            </children>
+                        </VBox>
+                        <TextField fx:id="emailField" prefHeight="42.0" prefWidth="400.0" promptText="Enter email address" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                            <padding>
+                                <Insets left="12.0" right="12.0" />
+                            </padding>
+                        </TextField>
+
+                        <!-- Password Field -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                    <children>
+                                        <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Password" />
+                                        <Text fx:id="passwordOptionalText" style="-fx-font-size: 11px; -fx-fill: #94a3b8;" text="(leave blank to keep current)" visible="false" managed="false" />
+                                    </children>
+                                </HBox>
+                                <PasswordField fx:id="passwordField" prefHeight="42.0" prefWidth="400.0" promptText="Enter password" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;">
+                                    <font>
+                                        <Font size="13.0" />
+                                    </font>
+                                    <padding>
+                                        <Insets left="12.0" right="12.0" />
+                                    </padding>
+                                </PasswordField>
+                            </children>
+                        </VBox>
+
+                        <!-- Availability -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Availability Status *" />
+                            </children>
+                        </VBox>
+                        <ComboBox fx:id="availabilityCombo" prefHeight="42.0" prefWidth="400.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0;">
+                            <padding>
+                                <Insets left="8.0" right="8.0" />
+                            </padding>
+                        </ComboBox>
+
+                        <!-- Address (Full) -->
+                        <VBox prefHeight="65.0" prefWidth="340.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Full Address *" />
+                                <HBox prefWidth="400.0" spacing="8.0">
+                                    <children>
+                                        <TextField fx:id="addressField" prefHeight="42.0" prefWidth="280.0" promptText="Select location from Map" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;" editable="false">
+                                            <font>
+                                                <Font size="13.0" />
+                                            </font>
+                                            <padding>
+                                                <Insets left="12.0" right="12.0" />
+                                            </padding>
+                                        </TextField>
+                                        <Button onMouseClicked="#mapClick" prefHeight="42.0" prefWidth="112.0" style="-fx-background-color: #3b82f6; -fx-background-radius: 10; -fx-cursor: hand;" text="📍 Map" textFill="white">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- ✅ City Field (အသစ်ထည့်တာ) -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="City *" />
+                                <TextField fx:id="cityField" prefHeight="42.0" prefWidth="400.0" promptText="City (auto-detected or manual)" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;" editable="true">
+                                    <font>
+                                        <Font size="13.0" />
+                                    </font>
+                                    <padding>
+                                        <Insets left="12.0" right="12.0" />
+                                    </padding>
+                                </TextField>
+                            </children>
+                        </VBox>
+
+                        <!-- Photo (Optional) -->
+                        <VBox prefWidth="400.0" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-fill: #334155;" text="Profile Photo (Optional)" />
+                                <HBox prefWidth="400.0" spacing="8.0">
+                                    <children>
+                                        <TextField fx:id="photoField" editable="false" prefHeight="42.0" prefWidth="280.0" promptText="Choose photo" style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e2e8f0; -fx-border-width: 1;">
+                                            <font>
+                                                <Font size="13.0" />
+                                            </font>
+                                            <padding>
+                                                <Insets left="12.0" right="12.0" />
+                                            </padding>
+                                        </TextField>
+                                        <Button onMouseClicked="#photoClick" prefHeight="42.0" prefWidth="112.0" style="-fx-background-color: #a855f7; -fx-background-radius: 10; -fx-cursor: hand;" text="🖼️ Browse" textFill="white">
+                                            <font>
+                                                <Font size="14.0" />
+                                            </font>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <!-- Result Label -->
+                        <Label fx:id="resultLabel" prefWidth="400.0" style="-fx-text-fill: #10b981; -fx-font-size: 12px;" />
+
+                        <!-- Buttons Container -->
+                        <HBox alignment="CENTER" prefWidth="400.0" spacing="15.0">
+                            <children>
+                                <Button fx:id="cancelButton" onMouseClicked="#handleCancel" prefHeight="45.0" prefWidth="120.0"
+                                        style="-fx-background-color: #94a3b8; -fx-background-radius: 10; -fx-cursor: hand;"
+                                        text="Cancel" textFill="white">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Button>
+                                <Button fx:id="saveButton" onMouseClicked="#handleSave" prefHeight="45.0" prefWidth="265.0" style="-fx-background-color: #10b981; -fx-background-radius: 10; -fx-cursor: hand;" text="Add Delivery Person" textFill="white">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                    <effect>
+                                        <DropShadow color="#10b98140" offsetX="0" offsetY="4" radius="8" />
+                                    </effect>
+                                </Button>
+                            </children>
+                        </HBox>
+
+                        <!-- Required Fields Note -->
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <children>
+                                <Text style="-fx-font-size: 11px; -fx-fill: #e74c3c;" text="*" />
+                                <Text style="-fx-font-size: 11px; -fx-fill: #94a3b8;" text="Required fields" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</AnchorPane>

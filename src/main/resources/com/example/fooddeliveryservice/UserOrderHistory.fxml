@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #f5f7fa;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.userOrderHistoryController">
+
+    <VBox spacing="20" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="📜" style="-fx-font-size: 30px;" />
+            <Label text="Order History" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+        </HBox>
+
+        <!-- Search Bar -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search by restaurant or item..." HBox.hgrow="ALWAYS" />
+            <Button text="Search" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" />
+            <Button text="Refresh" onAction="#loadOrderHistory" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" />
+        </HBox>
+
+        <!-- Table View -->
+        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="itemNameColumn" prefWidth="150.0" text="Item Name" />
+                <TableColumn fx:id="restaurantColumn" prefWidth="120.0" text="Restaurant" />
+                <TableColumn fx:id="quantityColumn" prefWidth="70.0" text="Qty" />
+                <TableColumn fx:id="addressColumn" prefWidth="200.0" text="Address" />
+                <TableColumn fx:id="phoneColumn" prefWidth="120.0" text="Phone" />
+                <TableColumn fx:id="subtotalColumn" prefWidth="100.0" text="Subtotal" />
+                <TableColumn fx:id="deliveryFeeColumn" prefWidth="100.0" text="Delivery Fee" />
+                <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <!-- Summary -->
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <Label text="Total Orders:" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <Label fx:id="totalOrdersLabel" text="0" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3498db;" />
+        </HBox>
+
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.fooddeliveryservice.DeliveryComplaintsController"
+            style="-fx-background-color: #fdf7f5;">
+
+    <!-- Header -->
+    <VBox spacing="15" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Circle radius="25" style="-fx-fill: linear-gradient(to bottom right, #4CAF50, #2ecc71);" />
+            <Text text="🚚" style="-fx-font-size: 28px;" />
+            <VBox>
+                <Text text="My Delivery Reviews" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #4CAF50;" />
+                <Text text="Reviews you have received for your deliveries" style="-fx-font-size: 14px; -fx-fill: #b85c5c;" />
+            </VBox>
+        </HBox>
+        <Separator style="-fx-background-color: #e6b3b3;" />
+    </VBox>
+
+    <!-- Search Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT" AnchorPane.topAnchor="120" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        <TextField fx:id="searchField" promptText="🔍 Search by restaurant or review..."
+                   style="-fx-background-radius: 25; -fx-padding: 10 15; -fx-background-color: white; -fx-border-color: #e6b3b3; -fx-border-radius: 25;"
+                   HBox.hgrow="ALWAYS" />
+        <Button fx:id="refreshButton" text="🔄 Refresh"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 25; -fx-padding: 10 20; -fx-cursor: hand;" />
+    </HBox>
+
+    <!-- Reviews Container -->
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;"
+                AnchorPane.topAnchor="180" AnchorPane.bottomAnchor="80" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20">
+        <FlowPane fx:id="reviewsFlowPane" alignment="TOP_CENTER" hgap="20" vgap="20" style="-fx-padding: 10;">
+        </FlowPane>
+    </ScrollPane>
+
+    <!-- Result Count -->
+    <Label fx:id="resultCountLabel" style="-fx-text-fill: #6c757d; -fx-font-size: 12px;"
+           AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" />
+
+    <!-- Close Button -->
+    <Button fx:id="closeBtn" text="✕ Close"
+            style="-fx-background-color: #b85c5c; -fx-text-fill: white; -fx-background-radius: 25; -fx-padding: 8 20; -fx-cursor: hand;"
+            AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" />
+
+</AnchorPane>

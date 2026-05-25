@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="500.0" style="-fx-background-color: linear-gradient(to bottom right, #667eea, #764ba2);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.fooddeliveryservice.DeliRegisterController">
+
+   <children>
+      <!-- Main Card -->
+      <VBox layoutX="25.0" layoutY="25.0" prefWidth="450.0" spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 3);">
+         <padding>
+            <Insets bottom="20" left="25" right="25" top="20" />
+         </padding>
+
+         <children>
+            <!-- Header -->
+            <VBox alignment="CENTER" spacing="2.0">
+               <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2d3748;" text="📦 Delivery Person Registration">
+                  <font>
+                     <Font name="System Bold" size="18" />
+                  </font>
+               </Label>
+               <Label style="-fx-font-size: 11px; -fx-text-fill: #718096;" text="Join our delivery team" />
+            </VBox>
+
+            <!-- Profile Photo Section -->
+            <HBox alignment="CENTER" spacing="10.0">
+               <children>
+                  <VBox alignment="CENTER" spacing="5.0">
+                     <StackPane>
+                        <Circle fill="#f0f0f0" radius="45" stroke="#cbd5e0" strokeWidth="1.5" />
+                        <ImageView fx:id="profilePhotoView" fitHeight="85" fitWidth="85" preserveRatio="true">
+                           <clip>
+                              <Circle radius="42" />
+                           </clip>
+                        </ImageView>
+                     </StackPane>
+                     <Button fx:id="uploadPhotoBtn" onAction="#uploadPhoto" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 15; -fx-padding: 3 15; -fx-font-size: 10px;" text="📸 Upload" />
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- Form Fields -->
+            <GridPane hgap="10.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 12; -fx-padding: 12;" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="NEVER" prefWidth="70.0" />
+                  <ColumnConstraints hgrow="ALWAYS" prefWidth="300.0" />
+               </columnConstraints>
+
+               <!-- Delivery ID -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="🆔 ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+               <TextField fx:id="deliID" promptText="Enter Your last 3 Number of Phone" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+               <!-- Name -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="👤 Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+               <TextField fx:id="deliName" promptText="Full name" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+               <!-- Email -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="📧 Email:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+               <TextField fx:id="dEmail" promptText="Email address" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+               <!-- Phone -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="📞 Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+               <TextField fx:id="dPhone" promptText="Phone number" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+               <!-- Password -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="🔒 Password:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+               <PasswordField fx:id="dPassword" promptText="Password (min 4 chars)" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+               <!-- Address -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="🏠 Address:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+               <TextField fx:id="address" promptText="Enter full address" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+               <!-- City -->
+               <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4a5568;" text="🌆 City:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+               <TextField fx:id="cityField" editable="true" promptText="City (auto-detected or manual)" style="-fx-background-radius: 8; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-font-size: 12px;" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+               <!-- Get Location Button -->
+               <Button fx:id="getLocationBtn" onAction="#getLocationFromAddress" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 15; -fx-padding: 6 15; -fx-font-size: 11px;" text="📍 Get Location" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+
+            <!-- Result Label -->
+            <Label fx:id="resultLabel" alignment="CENTER" prefWidth="400.0" style="-fx-font-size: 11px; -fx-padding: 5;" wrapText="true" />
+
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER" spacing="15.0">
+               <Button onAction="#submit" prefHeight="32.0" prefWidth="110.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 20; -fx-font-size: 12px;" text="✓ SUBMIT" />
+               <Button onAction="#cancel" prefHeight="32.0" prefWidth="110.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 20; -fx-font-size: 12px;" text="✗ CANCEL" />
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
